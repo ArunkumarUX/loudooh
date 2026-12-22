@@ -5,6 +5,8 @@
   var onLab = path.indexOf("/budget-lab") === 0;
   var onInsights = path.indexOf("/insights") === 0;
   var onPricing = path.indexOf("/insights/pricing") === 0;
+  var onWhyLoud = path.indexOf("/why-loud") === 0;
+  var onContact = path.indexOf("/contact") === 0;
   var onHome = path === "/";
   var onAbout = path.indexOf("/about") === 0;
   var headerOnly = document.body && document.body.hasAttribute("data-shared-header-only");
@@ -43,10 +45,10 @@
         '<ul class="lo-amenu-links">' +
           '<li class="lo-amenu-item"><a' + linkClass(onHome) + ' href="/">Home</a></li>' +
           '<li class="lo-amenu-item" data-has-dropdown="1"><a class="lo-amenu-link" href="/#services">Services ' + chevron + "</a>" + ddPanel() + "</li>" +
-          '<li class="lo-amenu-item"><a class="lo-amenu-link" href="/#lo-intro">Why Loud?</a></li>' +
+          '<li class="lo-amenu-item"><a' + linkClass(onWhyLoud) + ' href="/why-loud/">Why Loud?</a></li>' +
           '<li class="lo-amenu-item"><a' + linkClass(onPricing) + ' href="/insights/pricing/">Pricing</a></li>' +
           '<li class="lo-amenu-item"><a' + linkClass(onInsights && !onPricing) + ' href="/insights/">Insights</a></li>' +
-          '<li class="lo-amenu-item"><a class="lo-amenu-link" href="/#lo-footer">Contact</a></li>' +
+          '<li class="lo-amenu-item"><a' + linkClass(onContact) + ' href="/contact/">Contact</a></li>' +
         "</ul>" +
         '<a class="lo-amenu-lab' + (onLab ? ' is-current' : '') + '" href="' + (onLab ? '#calc' : '/budget-lab/') + '"' + (onLab ? ' aria-current="page"' : '') + ' aria-label="' + (onLab ? 'Go to the Budget Lab calculator' : 'Open the OOH Budget Lab, free') + '">' +
           '<svg class="lo-lab-ico" viewBox="0 0 20 20" aria-hidden="true"><rect x="3.5" y="2.5" width="13" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="6" y="5" width="8" height="3" rx=".8" fill="currentColor"/><circle cx="7" cy="11.2" r="1" fill="currentColor"/><circle cx="10" cy="11.2" r="1" fill="currentColor"/><circle cx="13" cy="11.2" r="1" fill="currentColor"/><circle cx="7" cy="14.4" r="1" fill="currentColor"/><circle cx="10" cy="14.4" r="1" fill="currentColor"/><circle cx="13" cy="14.4" r="1" fill="currentColor"/></svg>' +
@@ -63,11 +65,11 @@
         '<li><a class="lo-amenu-mobile-link" href="/#services" data-mobile-toggle="1">Services ' + chevron + "</a>" +
           '<ul class="lo-amenu-mobile-sub">' + services.map(function (s) { return "<li><a href=\"" + s.href + "\">" + s.title + "</a></li>"; }).join("") + "</ul>" +
         "</li>" +
-        '<li><a class="lo-amenu-mobile-link" href="/#lo-intro">Why Loud?</a></li>' +
+        '<li><a' + mobileClass(onWhyLoud) + ' href="/why-loud/">Why Loud?</a></li>' +
         '<li><a' + mobileClass(onPricing) + ' href="/insights/pricing/">Pricing</a></li>' +
         '<li><a' + mobileClass(onLab) + ' href="/budget-lab/">Budget Lab</a></li>' +
         '<li><a' + mobileClass(onInsights && !onPricing) + ' href="/insights/">Insights</a></li>' +
-        '<li><a class="lo-amenu-mobile-link" href="/#lo-footer">Contact</a></li>' +
+        '<li><a' + mobileClass(onContact) + ' href="/contact/">Contact</a></li>' +
       "</ul>" +
     "</div>";
 
@@ -96,10 +98,10 @@
             "</div>" +
             '<div class="lo-footer-col">' +
               '<p class="lo-footer-col-title">Company</p>' +
-              '<a href="/#lo-difference">Why <span class="loud">Loud!</span></a>' +
+              '<a href="/why-loud/">Why <span class="loud">Loud!</span></a>' +
               '<a href="/budget-lab/">Budget Lab</a>' +
               '<a href="/insights/">Insights</a>' +
-              '<a href="/#lo-footer">Contact</a>' +
+              '<a href="/contact/">Contact</a>' +
             "</div>" +
             '<div class="lo-footer-col">' +
               '<p class="lo-footer-col-title">Contact Us</p>' +
@@ -407,6 +409,38 @@
 
     installBreadcrumbs();
     bindCaseHeroHeader();
+    installInstantNav();
+  }
+
+  /* Instant page navigation: prerender/prefetch internal nav pages on hover/pointerdown */
+  function installInstantNav() {
+    if (HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) {
+      if (!document.querySelector('script[type="speculationrules"]')) {
+        var sr = document.createElement("script");
+        sr.type = "speculationrules";
+        sr.textContent = JSON.stringify({
+          prerender: [{
+            source: "document",
+            where: { href_matches: ["/", "/contact/", "/why-loud/", "/insights/", "/insights/pricing/", "/budget-lab/"] },
+            eagerness: "moderate"
+          }]
+        });
+        document.head.appendChild(sr);
+      }
+    } else {
+      var prefetched = {};
+      document.addEventListener("pointerenter", function (e) {
+        var a = e.target && e.target.closest ? e.target.closest("a[href^='/']") : null;
+        if (!a) return;
+        var href = a.getAttribute("href");
+        if (!href || href.indexOf("#") !== -1 || prefetched[href]) return;
+        prefetched[href] = true;
+        var link = document.createElement("link");
+        link.rel = "prefetch";
+        link.href = href;
+        document.head.appendChild(link);
+      }, true);
+    }
   }
 
   function bindCaseHeroHeader() {
@@ -432,7 +466,7 @@
   }
 
   function loadSmoothExperience() {
-    if (headerOnly) return;
+    if (headerOnly || (document.body && document.body.classList.contains("cv-page"))) return;
     if (!document.querySelector('link[href*="smooth-experience.css"]')) {
       var css = document.createElement("link");
       css.rel = "stylesheet";

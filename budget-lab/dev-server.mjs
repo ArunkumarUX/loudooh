@@ -173,8 +173,31 @@ function serveStatic(req, res) {
 }
 
 const server = http.createServer(async (req, res) => {
-  if (req.method === "OPTIONS" && req.url === "/api/lai-insight") {
+  if (req.method === "OPTIONS" && (req.url === "/api/lai-insight" || req.url === "/api/contact-brief")) {
     sendJson(res, 204, {});
+    return;
+  }
+
+  if (req.method === "POST" && req.url === "/api/contact-brief") {
+    try {
+      const body = await readBody(req);
+      const name = String(body.name || "").trim();
+      const email = String(body.email || "").trim();
+      if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        sendJson(res, 400, { ok: false, error: "Please enter your name and a valid email address." });
+        return;
+      }
+      const ref = "LO-" + Date.now().toString(36).toUpperCase().slice(-6);
+      console.log(`[contact-brief] Received ${ref} | budget=${body.budget || "unspecified"} | format=${body.format || "unspecified"}`);
+      sendJson(res, 200, {
+        ok: true,
+        reference: ref,
+        receivedAt: new Date().toISOString(),
+        responseSla: "less than 60 minutes",
+      });
+    } catch (e) {
+      sendJson(res, 400, { ok: false, error: "Could not read your brief payload. Please try again." });
+    }
     return;
   }
 
