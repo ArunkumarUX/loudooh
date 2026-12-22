@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us | Got A Question? | Loud! OOH Advertising Agency UK</title>
+  <meta name="description" content="Send your brief to Loud! OOH - transparent UK outdoor advertising. Response in less than 60 minutes. Call 020 4514 9147 or email hello@loudooh.co.uk.">
+  <meta name="theme-color" content="#021234">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css?v=20260804-lc2-sp1">
+  <link rel="stylesheet" href="/css/site-chrome.css?v=labnav-2-lc2-pn6">
+  <link rel="stylesheet" href="/css/ashii-type.css?v=9">
+  <style>
+    .contact-hero { padding: 7rem 1.5rem 2.5rem; max-width: 72rem; margin: 0 auto; }
+    .contact-hero h1 { max-width: 18ch; }
+    .contact-lead { max-width: 46ch; font-size: 1.2rem; line-height: 1.6; opacity: .85; margin-top: 1.25rem; }
+    .contact-wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem 4rem; display: grid; gap: 2.5rem; grid-template-columns: 1.2fr .8fr; align-items: start; }
+    @media (max-width: 900px) { .contact-wrap { grid-template-columns: 1fr; } }
+    .brief-form { border: 1px solid rgba(255,255,255,.12); border-radius: 1.25rem; padding: clamp(1.5rem, 3.5vw, 2.5rem); }
+    .brief-form h2 { margin-top: 0; }
+    .field { margin-bottom: 1.25rem; }
+    .field label { display: block; font-size: .92rem; font-weight: 600; margin-bottom: .45rem; opacity: .9; }
+    .field input[type="text"], .field input[type="email"], .field input[type="tel"], .field textarea {
+      width: 100%; box-sizing: border-box; padding: .8rem 1rem; border-radius: .6rem;
+      border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.05); color: inherit;
+      font: inherit; font-size: 1rem;
+    }
+    .field textarea { min-height: 8rem; resize: vertical; }
+    .field input:focus, .field textarea:focus { outline: 2px solid rgba(255,255,255,.45); outline-offset: 1px; }
+    .budget-group { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .budget-chip { position: relative; }
+    .budget-chip input { position: absolute; opacity: 0; inset: 0; }
+    .budget-chip span { display: inline-block; padding: .55rem 1rem; border: 1px solid rgba(255,255,255,.22); border-radius: 999px; font-size: .95rem; cursor: pointer; transition: all .15s ease; }
+    .budget-chip input:checked + span { background: #fff; color: #021234; border-color: #fff; font-weight: 700; }
+    .budget-chip input:focus-visible + span { outline: 2px solid rgba(255,255,255,.6); outline-offset: 2px; }
+    .response-note { font-size: .95rem; opacity: .75; margin-top: 1rem; }
+    .contact-side { display: grid; gap: 1.25rem; }
+    .side-card { border: 1px solid rgba(255,255,255,.12); border-radius: 1rem; padding: 1.5rem; }
+    .side-card h3 { margin: 0 0 .6rem; font-size: 1.05rem; }
+    .side-card p { margin: 0 0 .35rem; opacity: .85; line-height: 1.55; }
+    .side-card a { color: inherit; }
+    .side-big { font-size: 1.25rem; font-weight: 800; }
+    .legal { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem 3rem; font-size: .85rem; opacity: .55; line-height: 1.6; }
+  </style>
+</head>
+<body data-hero-caps>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="../" class="logo" aria-label="Loud! OOH home">
+        <img src="../images/loud-ooh-logo.png" alt="" class="logo-img" width="680" height="214" fetchpriority="high">
+      </a>
+      <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+        <span class="nav-toggle-bar"></span>
+      </button>
+      <nav class="main-nav" id="main-nav" aria-label="Primary">
+        <a href="../" class="nav-link">Home</a>
+        <a href="#" class="nav-link">Services</a>
+        <a href="../why-loud/" class="nav-link">Why <span class="nav-accent">Loud?</span></a>
+        <a href="../pricing/" class="nav-link">Pricing</a>
+        <a href="../insights/" class="nav-link">Insights</a>
+        <a href="./" class="nav-link nav-active" aria-current="page">Contact</a>
+        <a href="#brief" class="nav-cta">Get in touch</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="contact-hero">
+      <p class="hero-eyebrow">Brief</p>
+      <h1>Send your brief. Get Loud! results.</h1>
+      <p class="contact-lead">Tell us about your brand goals. We&rsquo;ll skip the fluff and get straight to a high-impact OOH strategy that actually delivers across the UK.</p>
+    </section>
+
+    <div class="contact-wrap">
+
+      <form class="brief-form" id="brief" action="mailto:hello@loudooh.co.uk" method="post" enctype="text/plain">
+        <h2 class="section-heading">Submit your brief</h2>
+        <div class="field">
+          <label for="f-name">Your name</label>
+          <input type="text" id="f-name" name="name" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="f-company">Company / brand</label>
+          <input type="text" id="f-company" name="company" autocomplete="organization">
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input type="email" id="f-email" name="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label for="f-phone">Phone (optional)</label>
+          <input type="tel" id="f-phone" name="phone" autocomplete="tel">
+        </div>
+        <div class="field">
+          <span class="field-label" style="display:block;font-size:.92rem;font-weight:600;margin-bottom:.45rem;opacity:.9;">Budget</span>
+          <div class="budget-group" role="radiogroup" aria-label="Budget">
+            <label class="budget-chip"><input type="radio" name="budget" value="500-1000"><span>&pound;500&ndash;&pound;1,000</span></label>
+            <label class="budget-chip"><input type="radio" name="budget" value="1000-5000" checked><span>&pound;1,000&ndash;&pound;5,000</span></label>
+            <label class="budget-chip"><input type="radio" name="budget" value="5000-10000"><span>&pound;5,000&ndash;&pound;10,000</span></label>
+            <label class="budget-chip"><input type="radio" name="budget" value="10000-plus"><span>&pound;10,000+</span></label>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-message">Your brief</label>
+          <textarea id="f-message" name="message" placeholder="What are you trying to achieve? Locations, dates, audience - whatever you know so far."></textarea>
+        </div>
+        <p><button type="submit" class="hero-btn hero-btn-primary">Submit your brief</button></p>
+        <p class="response-note">Expect a response in <strong>less than 60 minutes</strong>.</p>
+      </form>
+
+      <aside class="contact-side" aria-label="Speak directly">
+        <div class="side-card">
+          <h3>Speak directly</h3>
+          <p>Phone<br><a class="side-big" href="tel:+442045149147">020 4514 9147</a></p>
+          <p style="margin-top:1rem;">Email<br><a class="side-big" href="mailto:hello@loudooh.co.uk" style="font-size:1.05rem;">hello@loudooh.co.uk</a></p>
+        </div>
+        <div class="side-card">
+          <h3>Leeds office</h3>
+          <p>International House,<br>14 King Street,<br>Leeds, LS1 2HL</p>
+        </div>
+        <div class="side-card">
+          <h3>London office</h3>
+          <p>3rd Floor, 86-90 Paul Street,<br>London, EC2A 4NE</p>
+        </div>
+      </aside>
+
+    </div>
+
+    <div class="legal">
+      <p>Loud OOH Ltd is registered in England &amp; Wales under company number 17092553. VAT Registration Number: 518 5397 63.</p>
+      <p>Loud! OOH&reg; (UK00004427686) and The OOH Budget Lab&reg; (UK00004439409) are registered trade marks of Loud OOH Ltd.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <img src="../images/loud-ooh-logo.png" alt="" class="logo-img logo-img--footer" width="680" height="214">
+      </div>
+      <div>hello@loudooh.co.uk · 020 4514 9147 · loudooh.co.uk/pricing</div>
+    </div>
+  </footer>
+
+  <script src="/js/site-chrome.js?v=labnav"></script>
+</body>
+</html>
