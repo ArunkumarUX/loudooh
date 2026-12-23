@@ -1902,6 +1902,194 @@ html.cv-js [data-cv-reveal].is-in .cv-mask > span {
   margin-top: 2.25rem;
 }
 
+/* Section F2 — Traditional Agency vs Loud! OOH Comparison Table */
+.cv-agency-compare {
+  padding: var(--cv-section-y) 0;
+  background: var(--cv-paper);
+}
+
+/* Inline link inside dark hero lead copy */
+.cv-hero-inline-link {
+  color: #fff;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--cv-orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: color var(--cv-t-comp) ease;
+}
+
+.cv-hero-inline-link:hover {
+  color: var(--cv-orange);
+}
+
+.cv-agency-table-wrap {
+  margin-top: clamp(2.25rem, 4vw, 3.25rem);
+  overflow-x: auto;
+  border: 1px solid var(--cv-line);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 18px 45px -28px rgba(2, 18, 52, 0.25);
+}
+
+.cv-agency-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+
+.cv-agency-table th,
+.cv-agency-table td {
+  padding: 1.15rem 1.35rem;
+  text-align: left;
+  vertical-align: top;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  border-bottom: 1px solid var(--cv-line);
+}
+
+.cv-agency-table thead th {
+  font-family: var(--cv-font-display);
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--cv-navy);
+  background: rgba(2, 18, 52, 0.045);
+  border-bottom: 2px solid var(--cv-navy);
+}
+
+.cv-agency-table thead th:last-child {
+  color: var(--cv-orange-ink);
+  border-bottom-color: var(--cv-orange);
+}
+
+.cv-agency-table tbody th {
+  font-family: var(--cv-font-display);
+  font-weight: 800;
+  color: var(--cv-navy);
+  width: 22%;
+}
+
+.cv-agency-table tbody td {
+  color: var(--cv-muted);
+}
+
+.cv-agency-table tbody td:last-child {
+  color: var(--cv-navy);
+  font-weight: 600;
+  background: rgba(255, 75, 11, 0.05);
+}
+
+.cv-agency-table tbody tr:last-child th,
+.cv-agency-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.cv-agency-table a {
+  color: var(--cv-orange-ink);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Section G2 — FAQ (Native Details Accordion) */
+.cv-faq {
+  padding: var(--cv-section-y) 0;
+  background: #fff;
+}
+
+.cv-faq-list {
+  margin-top: clamp(2.25rem, 4vw, 3.25rem);
+  border-top: 2px solid var(--cv-navy);
+}
+
+.cv-faq-item {
+  border-bottom: 1px solid var(--cv-line);
+}
+
+.cv-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  padding: 1.5rem 0.25rem;
+  cursor: pointer;
+  list-style: none;
+  transition: color var(--cv-t-comp) ease;
+}
+
+.cv-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.cv-faq-item summary h3 {
+  margin: 0;
+  font-family: var(--cv-font-display) !important;
+  font-size: clamp(1.05rem, 1.6vw, 1.3rem) !important;
+  font-weight: 800 !important;
+  color: var(--cv-navy);
+}
+
+.cv-faq-item summary:hover h3 {
+  color: var(--cv-orange-ink);
+}
+
+.cv-faq-icon {
+  position: relative;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--cv-line);
+  border-radius: 50%;
+  transition: border-color var(--cv-t-comp) ease, transform var(--cv-t-comp) ease;
+}
+
+.cv-faq-icon::before,
+.cv-faq-icon::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  height: 2px;
+  background: var(--cv-navy);
+  transform: translate(-50%, -50%);
+  transition: transform var(--cv-t-comp) ease, background var(--cv-t-comp) ease;
+}
+
+.cv-faq-icon::after {
+  transform: translate(-50%, -50%) rotate(90deg);
+}
+
+.cv-faq-item[open] .cv-faq-icon {
+  border-color: var(--cv-orange);
+  transform: rotate(45deg);
+}
+
+.cv-faq-item[open] .cv-faq-icon::before,
+.cv-faq-item[open] .cv-faq-icon::after {
+  background: var(--cv-orange);
+}
+
+.cv-faq-body {
+  padding: 0 3.5rem 1.6rem 0.25rem;
+}
+
+.cv-faq-body p {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.68;
+  color: var(--cv-muted);
+  max-width: 62ch;
+}
+
+@media (max-width: 640px) {
+  .cv-faq-body {
+    padding-right: 0.25rem;
+  }
+}
+
 /* ==========================================================================
    PAGE 3 — INSIGHTS ("The OOH Intelligence Journal")
    ========================================================================== */
