@@ -62,18 +62,24 @@
             io.unobserve(entry.target);
           });
         },
-        { rootMargin: "0px 0px -6% 0px", threshold: 0.06 }
+        { rootMargin: "0px 0px 120px 0px", threshold: 0.01 }
       );
       revealTargets.forEach((el) => io.observe(el));
 
-      /* Safety fallback: ensure nothing above/near fold is ever stuck hidden */
-      setTimeout(() => {
+      /* Ensure fast scrolls never leave passed or visible elements stuck hidden */
+      const sweepVisible = () => {
+        const cutoff = window.innerHeight + 140;
         revealTargets.forEach((el) => {
-          if (el.getBoundingClientRect().top < window.innerHeight * 1.15) {
+          if (el.classList.contains("is-in")) return;
+          if (el.getBoundingClientRect().top < cutoff) {
             el.classList.add("is-in");
+            io.unobserve(el);
           }
         });
-      }, 1800);
+      };
+      window.addEventListener("scroll", sweepVisible, { passive: true });
+      setTimeout(sweepVisible, 400);
+      setTimeout(sweepVisible, 1600);
     }
   }
 
