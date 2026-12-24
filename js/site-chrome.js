@@ -313,6 +313,8 @@
   }
 
   function installBreadcrumbs() {
+    /* Pages can opt out (<body data-no-breadcrumb>) — no visible trail and no schema. */
+    if (document.body && document.body.hasAttribute("data-no-breadcrumb")) return;
     var crumbs = buildBreadcrumbTrail();
     if (!crumbs || crumbs.length < 2) return;
     injectBreadcrumbSchema(crumbs);
