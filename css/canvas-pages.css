@@ -1534,6 +1534,87 @@ html.cv-js [data-cv-reveal].is-in .cv-mask > span {
   opacity: 1;
 }
 
+/* Trusted by brands marquee ticker (matches homepage .brand-ticker) */
+@keyframes cv-marquee {
+  to { transform: translateX(-50%); }
+}
+
+.cv-brands-band {
+  background: #fff;
+  border-bottom: 1px solid var(--cv-line);
+  padding: clamp(1.35rem, 2.5vw, 2rem) 0;
+  text-align: center;
+}
+
+.cv-brands-label {
+  margin: 0 0 1rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--cv-muted);
+}
+
+.cv-ticker-viewport {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  padding: 0.35rem 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.cv-ticker-track {
+  display: flex;
+  width: max-content;
+  align-items: center;
+  gap: clamp(48px, 7vw, 104px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  white-space: nowrap;
+  animation: cv-marquee 50s linear infinite;
+}
+
+.cv-ticker-viewport:hover .cv-ticker-track {
+  animation-play-state: paused;
+}
+
+.cv-ticker-track li {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+.cv-ticker-track img {
+  height: 36px !important;
+  width: auto !important;
+  max-width: none !important;
+  object-fit: contain;
+  opacity: 0.68;
+  filter: grayscale(1);
+  transition: opacity 0.25s ease, filter 0.25s ease;
+}
+
+.cv-ticker-track img:hover {
+  opacity: 1;
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cv-ticker-track {
+    animation: none !important;
+    flex-wrap: wrap;
+    justify-content: center;
+    white-space: normal;
+    width: auto;
+    gap: 1.5rem 2.5rem;
+  }
+  .cv-ticker-viewport {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
 /* Section D — The Loud! Difference (Clean 3-Column Card Grid) */
 .cv-difference {
   padding: var(--cv-section-y) 0;
