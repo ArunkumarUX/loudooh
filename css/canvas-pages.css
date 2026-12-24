@@ -181,13 +181,21 @@ body.cv-page.lo-chrome-pad {
   color: rgba(255, 255, 255, 0.9);
 }
 
+.cv-hero-title,
+.cv-hero-title:not(#lo-nocaps),
+.cv-hero-title span:not(#lo-nocaps),
+.cv-hero-title em:not(#lo-nocaps) {
+  text-transform: uppercase !important;
+}
+
 .cv-hero-title {
   margin: 0;
   font-family: var(--cv-font-display) !important;
   font-weight: 800 !important;
   font-size: var(--cv-hero-size) !important;
   line-height: 1.02 !important;
-  letter-spacing: -0.025em !important;
+  letter-spacing: -0.02em !important;
+  text-shadow: 0 2px 22px rgba(0, 0, 0, 0.45);
   text-wrap: balance;
 }
 
