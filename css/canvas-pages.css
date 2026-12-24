@@ -2776,6 +2776,74 @@ html.cv-js [data-cv-reveal].is-in .cv-mask > span {
     padding: 1.5rem 0 1.5rem 1.25rem;
   }
 
+  /* Stack comparison table cleanly on phones so Loud! OOH is never clipped off-screen */
+  .cv-agency-table-wrap {
+    overflow-x: visible;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .cv-agency-table {
+    min-width: 0;
+    display: block;
+  }
+
+  .cv-agency-table thead {
+    display: none;
+  }
+
+  .cv-agency-table tbody {
+    display: grid;
+    gap: 0.9rem;
+  }
+
+  .cv-agency-table tbody tr {
+    display: block;
+    background: #fff;
+    border: 1px solid var(--cv-line);
+    border-radius: var(--cv-radius-card);
+    box-shadow: var(--cv-shadow-card);
+    overflow: hidden;
+  }
+
+  .cv-agency-table tbody th,
+  .cv-agency-table tbody td {
+    display: block;
+    width: 100%;
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid var(--cv-line);
+  }
+
+  .cv-agency-table tbody th {
+    background: var(--cv-mist);
+    font-size: 0.95rem;
+  }
+
+  .cv-agency-table tbody td::before {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-family: var(--cv-font-display);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .cv-agency-table tbody td:first-of-type::before {
+    content: "Traditional agency model";
+    color: var(--cv-muted);
+  }
+
+  .cv-agency-table tbody td:last-of-type {
+    border-bottom: 0;
+  }
+
+  .cv-agency-table tbody td:last-of-type::before {
+    content: "Loud! OOH";
+    color: var(--cv-orange-ink);
+  }
+
   .cv-stat-cell {
     border-right: 0;
     border-bottom: 1px solid var(--cv-line-dark);
